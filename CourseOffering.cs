@@ -1,20 +1,22 @@
 using System;
 
-namespace cs330_proj1
+namespace cs330_proj1;
+
+public class CourseOffering : IComparable<CourseOffering>
 {
-    public class CourseOffering: IComparable<CourseOffering>
+    public Course TheCourse { get; set; } = null!;
+    public string Semester { get; set; } = string.Empty;
+    public string Section { get; set; } = string.Empty;
+    // public string Instructor {get;set;}
+
+    public override string ToString() 
     {
-        public Course TheCourse {get;set;}
-        public string Semester {get;set;}
-        public string Section {get;set;}
-   // public string Instructor {get;set;}
+        return $"{TheCourse} Section {Section} offered ({Semester})\n";
+    }
 
-        public override String ToString() {
-            return $"{TheCourse} Section {Section} offered ({Semester})n";
-
-        }
-        public int CompareTo(CourseOffering other) {
-            return this.Semester.CompareTo(other.Semester);
-        }
+    public int CompareTo(CourseOffering? other) 
+    {
+        if (other == null) return 1;
+        return string.Compare(this.Semester, other.Semester, StringComparison.Ordinal);
     }
 }

@@ -2,28 +2,28 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace cs330_proj1
+namespace cs330_proj1;
+
+public class CoreGoal : IComparable<CoreGoal>
 {
-    public class CoreGoal: IComparable<CoreGoal>
+    public string Id { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public List<Course> Courses { get; set; } = [];
+
+    public override string ToString() 
     {
-        public string Id {get;set;}
-        public string Name {get;set;}
-        public string Description {get;set;}
-        public List<Course> Courses {get;set;}
-
-
-        public override String ToString() {
-            StringBuilder courseList = new StringBuilder();
-            foreach(Course c in Courses) {
-                courseList.Append(c.ToString()+",");
-            }
-            return $"{Id}-{Name}: {Description} ()\n{courseList.ToString()}\n";
-
+        StringBuilder courseList = new();
+        foreach(Course c in Courses) 
+        {
+            courseList.Append(c.ToString() + ",");
         }
-        public int CompareTo(CoreGoal other) {
-            return this.Name.CompareTo(other.Name);
-        }
+        return $"{Id}-{Name}: {Description} ()\n{courseList}\n";
+    }
 
-        
+    public int CompareTo(CoreGoal? other) 
+    {
+        if (other == null) return 1;
+        return string.Compare(this.Name, other.Name, StringComparison.Ordinal);
     }
 }
