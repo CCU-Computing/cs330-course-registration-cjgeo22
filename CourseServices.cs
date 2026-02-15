@@ -42,6 +42,10 @@ public class CourseServices
     //Add more service functions here, as needed, for the project
 
     /* As a student, I want to see all available courses so that I know what my options are */
+    public List<Course> getCourses()
+    {
+        return repo.Courses;
+    }
 
     /* As a student, I want to see all course offerings by semester, so that I can choose from what's
        available to register for next semester */
